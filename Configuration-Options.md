@@ -1,443 +1,72 @@
-***Key***:            pairedduallearner.warmuprounds  
-***Type***:           int  
-***Default Value***:  0  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.PairedDualLearner  
-***Description***:    Key for Integer property that indicates how many rounds of paired-dual learning to run before beginning to update the weights (parameter K in the ICML paper)  
-
-***Key***:            pairedduallearner.admmsteps  
-***Type***:           int  
-***Default Value***:  1  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.PairedDualLearner  
-***Description***:    Key for Integer property that indicates how many steps of ADMM to run for each inner objective before each gradient step (parameter N in the ICML paper)  
-
-***Key***:            hardem.adagrad  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.HardEM  
-***Description***:    Key for Boolean property that indicates whether to use AdaGrad subgradient scaling, the adaptive subgradient algorithm of John Duchi, Elad Hazan, Yoram Singer (JMLR 2010). If TRUE, will override other step scheduling options (but not scaling).  
-
-***Key***:            bernoullimeanfieldem.mpeinit  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.BernoulliMeanFieldEM  
-***Description***:    Key for Boolean property. If true, the mean field will be reinitialized via MPE inference at each round. If false, each mean will be initialized to 0.5 before the first round.  
-
-***Key***:            em.iterations  
-***Type***:           int  
-***Default Value***:  10  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.ExpectationMaximization  
-***Description***:    Key for positive int property for the number of iterations of expectation maximization to perform  
-
-***Key***:            em.resetschedule  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.ExpectationMaximization  
-***Description***:    Key for Boolean property that indicates whether to reset step-size schedule for each EM round. If TRUE, schedule will be VotedPerceptron#STEP_SIZE_KEY at start of each round. If FALSE, schedule will smoothly decrease across rounds, i.e., the schedule will be 1/ (round number * num steps + step number). This property has no effect if VotedPerceptron#STEP_SCHEDULE_KEY is false.  
-
-***Key***:            em.storeweights  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.ExpectationMaximization  
-***Description***:    Key for Boolean property that indicates whether to store weights along entire optimization path  
-
-***Key***:            em.tolerance  
-***Type***:           double  
-***Default Value***:  1e-3  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.em.ExpectationMaximization  
-***Description***:    Key for positive double property for the minimum absolute change in weights such that EM is considered converged  
-
-***Key***:            votedperceptron.augmentloss  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for boolean property for whether to add loss-augmentation for online large margin  
-
-***Key***:            votedperceptron.l2regularization  
-***Type***:           double  
-***Default Value***:  0.0  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for positive double property scaling the L2 regularization (\lambda / 2) * ||w||^2  
-
-***Key***:            votedperceptron.l1regularization  
-***Type***:           double  
-***Default Value***:  0.0  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for positive double property scaling the L1 regularization \gamma * |w|  
-
-***Key***:            votedperceptron.stepsize  
-***Type***:           double  
-***Default Value***:  1.0  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for positive double property which will be multiplied with the objective gradient to compute a step.  
-
-***Key***:            votedperceptron.schedule  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for Boolean property that indicates whether to shrink the stepsize by a 1/t schedule.  
-
-***Key***:            votedperceptron.scalegradient  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for Boolean property that indicates whether to scale gradient by number of groundings  
-
-***Key***:            votedperceptron.averagesteps  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for Boolean property that indicates whether to average all visited weights together for final output.  
-
-***Key***:            votedperceptron.numsteps  
-***Type***:           int  
-***Default Value***:  25  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for positive integer property. VotedPerceptron will take this many steps to learn weights.  
-
-***Key***:            votedperceptron.nonnegativeweights  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.VotedPerceptron  
-***Description***:    Key for boolean property. If true, only non-negative weights will be learned.  
-
-***Key***:            maxspeudolikelihood.bool  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
-***Description***:    Boolean property. If true, MaxPseudoLikelihood will treat RandomVariableAtoms as boolean valued. Note that this restricts the types of contraints supported.  
-
-***Key***:            maxspeudolikelihood.numsamples  
-***Type***:           int  
-***Default Value***:  10  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
-***Description***:    Key for positive integer property. MaxPseudoLikelihood will sample this many values to approximate the integrals in the marginal computation.  
-
-***Key***:            maxspeudolikelihood.constrainttolerance  
-***Type***:           double  
-***Default Value***:  1e-5  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
-***Description***:    Key for constraint violation tolerance  
-
-***Key***:            maxspeudolikelihood.minwidth  
-***Type***:           double  
-***Default Value***:  1e-2  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
-***Description***:    Key for positive double property. Used as minimum width for bounds of integration.  
-
-***Key***:            maxmargin.tolerance  
-***Type***:           double  
-***Default Value***:  1e-3  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MaxMargin  
-***Description***:    Key for double property, cutting plane tolerance  
-
-***Key***:            maxmargin.slackpenalty  
-***Type***:           double  
-***Default Value***:  1  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MaxMargin  
-***Description***:    Key for double property, slack penalty C, where objective is ||w|| + C (slack)  
-
-***Key***:            maxmargin.maxiter  
-***Type***:           int  
-***Default Value***:  500  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MaxMargin  
-***Description***:    Key for positive integer, maximum number of constraints to add to quadratic program  
-
-***Key***:            maxmargin.nonnegativeweights  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MaxMargin  
-***Description***:    Key for boolean property. If true, only non-negative weights will be learned.  
-
-***Key***:            maxmargin.scalenorm  
-***Type***:           NormScalingType  
-***Default Value***:  NormScalingType.NONE  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MaxMargin  
-***Description***:    Key for NormScalingType enum property. Determines type of norm scaling MaxMargin will use in its objective.  
-
-***Key***:            maxmargin.squareslack  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MaxMargin  
-***Description***:    Key for SquareSlack boolean property. Determines whether to penalize slack linearly or quadratically.  
-
-***Key***:            minnormprog.conicprogramsolver  
-***Type***:           ConicProgramSolverFactory  
-***Default Value***:  new HomogeneousIPMFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.MinNormProgram  
-***Description***:    Key for ConicProgramSolverFactory or String property. Should be set to a ConicProgramSolverFactory (or the binary name of one). The ConicReasoner will use this ConicProgramSolverFactory to instantiate a ConicProgramSolver.  
-
-***Key***:            frankwolfe.tolerance  
-***Type***:           double  
-***Default Value***:  1e-5  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.FrankWolfe  
-***Description***:    Key for double property, cutting plane tolerance  
-
-***Key***:            frankwolfe.maxiter  
-***Type***:           int  
-***Default Value***:  500  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.FrankWolfe  
-***Description***:    Key for positive integer, maximum iterations  
-
-***Key***:            frankwolfe.averageweights  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.FrankWolfe  
-***Description***:    Key for boolean property. If true, algorithm will output average weights when learning exceeds maximum number of iterations.  
-
-***Key***:            frankwolfe.nonnegativeweights  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.FrankWolfe  
-***Description***:    Key for boolean property. If true, only non-negative weights will be learned.  
-
-***Key***:            frankwolfe.normalize  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.FrankWolfe  
-***Description***:    Key for boolean property. If true, loss and gradient will be normalized by number of labels.  
-
-***Key***:            frankwolfe.regparam  
-***Type***:           double  
-***Default Value***:  1  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.FrankWolfe  
-***Description***:    Key for double property, regularization parameter \lambda, where objective is \lambda*||w|| + (slack)  
-
-***Key***:            l1maxmargin.balanceloss  
-***Type***:           LossBalancingType  
-***Default Value***:  LossBalancingType.NONE  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.maxmargin.L1MaxMargin  
-***Description***:    Key for LossBalancingType enum property. Determines the type of loss balancing MaxMargin will use. @see LossBalancingType  
-
-***Key***:            weightlearning.reasoner  
-***Type***:           ReasonerFactory  
-***Default Value***:  new ADMMReasonerFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
-***Description***:    Key for Factory or String property. <p> Should be set to a ReasonerFactory or the fully qualified name of one. Will be used to instantiate a Reasoner. <p> This reasoner will be used when constructing ground models for weight learning, unless this behavior is overriden by a subclass.  
-
-***Key***:            lazympeinference.reasoner  
-***Type***:           ReasonerFactory  
-***Default Value***:  new ADMMReasonerFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.inference.LazyMPEInference  
-***Description***:    Key for Factory or String property. <p> Should be set to a ReasonerFactory or the fully qualified name of one. Will be used to instantiate a Reasoner.  
-
-***Key***:            lazympeinference.maxrounds  
-***Type***:           int  
-***Default Value***:  100  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.inference.LazyMPEInference  
-***Description***:    Key for int property for the maximum number of rounds of inference.  
-
-***Key***:            mpeinference.reasoner  
-***Type***:           ReasonerFactory  
-***Default Value***:  new ADMMReasonerFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.inference.MPEInference  
-***Description***:    Key for Factory or String property. <p> Should be set to a ReasonerFactory or the fully qualified name of one. Will be used to instantiate a Reasoner.  
-
-***Key***:            LTNmaxspeudolikelihood.bool  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood  
-***Description***:    Boolean property. If true, MaxPseudoLikelihood will treat RandomVariableAtoms as boolean valued. Note that this restricts the types of contraints supported.  
-
-***Key***:            LTNmaxspeudolikelihood.numsamples  
-***Type***:           int  
-***Default Value***:  10  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood  
-***Description***:    Key for positive integer property. MaxPseudoLikelihood will sample this many values to approximate the integrals in the marginal computation.  
-
-***Key***:            LTNmaxspeudolikelihood.constrainttolerance  
-***Type***:           double  
-***Default Value***:  1e-5  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood  
-***Description***:    Key for constraint violation tolerance  
-
-***Key***:            LTNmaxspeudolikelihood.minwidth  
-***Type***:           double  
-***Default Value***:  1e-2  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood  
-***Description***:    Key for positive double property. Used as minimum width for bounds of integration.  
-
-***Key***:            CONFIG_PREFIX + ".lowerboundepsilon"  
-***Type***:           double  
-***Default Value***:  1e-6  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.reasoner.admm.LatentTopicNetworkADMMReasoner  
-***Description***:    Key for positive double property. Minimum value that theta and phi parameters are allowed to take, enforced by clipping the consensus variables to this.  
-
-***Key***:            latentTopicNetworks.hingeLossTheta  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for Boolean property indicating whether to use a hinge-loss MRF to model theta.  
-
-***Key***:            latentTopicNetworks.hingeLossPhi  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for Boolean property indicating whether to use a hinge-loss MRF to model phi.  
-
-***Key***:            latentTopicNetworks.numIterations  
-***Type***:           int  
-***Default Value***:  200  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive integer property indicating the number of EM iterations to perform.  
-
-***Key***:            latentTopicNetworks.numBurnIn  
-***Type***:           int  
-***Default Value***:  0  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive integer property indicating the number of vanilla LDA EM iterations to perform before using hinge losses in the M step.  
-
-***Key***:            latentTopicNetworks.numTopics  
-***Type***:           int  
-***Default Value***:  20  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive integer property indicating the number of EM iterations to perform.  
-
-***Key***:            latentTopicNetworks.alpha  
-***Type***:           double  
-***Default Value***:  1.01  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive double property, the Dirichlet prior hyperparameter alpha.  
-
-***Key***:            latentTopicNetworks.beta  
-***Type***:           double  
-***Default Value***:  1.01  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive double property, the Dirichlet prior hyperparameter beta.  
-
-***Key***:            latentTopicNetworks.weightLearning  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for Boolean property indicating whether to perform pseudo-likelihood weight learning in the EM loop.  
-
-***Key***:            latentTopicNetworks.firstWLearningIter  
-***Type***:           int  
-***Default Value***:  50  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive integer property indicating the number of EM iterations to perform before performing weight learning.  
-
-***Key***:            latentTopicNetworks.WLearningGap  
-***Type***:           int  
-***Default Value***:  10  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for positive integer property indicating the number of EM iterations to between weight learning steps.  
-
-***Key***:            latentTopicNetworks.initMStepToLDAtheta  
-***Type***:           boolean  
-***Default Value***:  false  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for Boolean property indicating whether to initialize the ADMM variables to LDA, for theta. The alternative is to initialize at the previous iteration. LDA initialization may be best in high dimensions, while previous iteration initialization may be best with strong weights.  
-
-***Key***:            latentTopicNetworks.initMStepToLDAphi  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for Boolean property indicating whether to initialize the ADMM variables to LDA, for phi. The alternative is to initialize at the previous iteration. LDA initialization may be best in high dimensions, while previous iteration initialization may be best with strong weights.  
-
-***Key***:            latentTopicNetworks.saveDir  
+***Key***:            admmmemorytermstore.internalstore  
 ***Type***:           String  
-***Default Value***:  ""  
+***Default Value***:  org.linqs.psl.reasoner.term.MemoryTermStore  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetwork  
-***Description***:    Key for string property indicating the directory to save intermediate topic models (if empty, do not save them).  
+***Defining Class***: org.linqs.psl.reasoner.admm.term.ADMMTermStore  
+***Description***:    Initial size for the memory store.  
 
-***Key***:            LTNmaxspeudolikelihood.bool  
+***Key***:            admmreasoner.epsilonabs  
+***Type***:           float  
+***Default Value***:  1e-5f  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    Absolute error component of stopping criteria. Should be positive.  
+
+***Key***:            admmreasoner.epsilonrel  
+***Type***:           float  
+***Default Value***:  1e-3f  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    Relative error component of stopping criteria. Should be positive.  
+
+***Key***:            admmreasoner.initialconsensusvalue  
+***Type***:           String  
+***Default Value***:  InitialValue.RANDOM.toString()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    The starting value for consensus variables. Values should come from the InitialValue enum.  
+
+***Key***:            admmreasoner.initiallocalvalue  
+***Type***:           String  
+***Default Value***:  InitialValue.RANDOM.toString()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    The starting value for local variables. Values should come from the InitialValue enum.  
+
+***Key***:            admmreasoner.maxiterations  
+***Type***:           int  
+***Default Value***:  25000  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    The maximum number of iterations of ADMM to perform in a round of inference.  
+
+***Key***:            admmreasoner.objectivebreak  
+***Type***:           boolean  
+***Default Value***:  true  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    Stop if the objective has not changed since the last logging period (see LOG_PERIOD).  
+
+***Key***:            admmreasoner.stepsize  
+***Type***:           float  
+***Default Value***:  1.0f  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Description***:    Step size. Higher values result in larger steps. Should be positive.  
+
+***Key***:            admmtermgenerator.invertnegativeweights  
 ***Type***:           boolean  
 ***Default Value***:  false  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood_Naive  
-***Description***:    Boolean property. If true, MaxPseudoLikelihood will treat RandomVariableAtoms as boolean valued. Note that this restricts the types of contraints supported.  
+***Defining Class***: org.linqs.psl.reasoner.admm.term.ADMMTermGenerator  
+***Description***:    If true, then invert negative weight rules into their positive weight counterparts (negate the weight and expression).  
 
-***Key***:            LTNmaxspeudolikelihood.numsamples  
-***Type***:           int  
-***Default Value***:  10  
+***Key***:            arithmeticrule.delim  
+***Type***:           String  
+***Default Value***:  ;  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood_Naive  
-***Description***:    Key for positive integer property. MaxPseudoLikelihood will sample this many values to approximate the integrals in the marginal computation.  
-
-***Key***:            LTNmaxspeudolikelihood.constrainttolerance  
-***Type***:           double  
-***Default Value***:  1e-5  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood_Naive  
-***Description***:    Key for constraint violation tolerance  
-
-***Key***:            LTNmaxspeudolikelihood.minwidth  
-***Type***:           double  
-***Default Value***:  1e-2  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.application.topicmodel.LatentTopicNetworkMaxPseudoLikelihood_Naive  
-***Description***:    Key for positive double property. Used as minimum width for bounds of integration.  
-
-***Key***:            uaiformatreasoner.task  
-***Type***:           Task  
-***Default Value***:  Task.MPE  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.bool.UAIFormatReasoner  
-***Description***:    Key for Task enum property which is reasoner task to perform.  
-
-***Key***:            uaiformatreasoner.seed  
-***Type***:           int  
-***Default Value***:  0  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.bool.UAIFormatReasoner  
-***Description***:    Key for integer property which is random seed for reasoner  
+***Defining Class***: org.linqs.psl.model.rule.arithmetic.AbstractArithmeticRule  
+***Description***:    The delimiter to use when building summation substitutions. Make sure the value for this key does not appear in ground atoms that use a summation.  
 
 ***Key***:            booleanmaxwalksat.maxflips  
 ***Type***:           int  
@@ -448,17 +77,10 @@
 
 ***Key***:            booleanmaxwalksat.noise  
 ***Type***:           double  
-***Default Value***:  (double) 1 / 100  
+***Default Value***:  0.01  
 ***Module***:         psl-core  
 ***Defining Class***: org.linqs.psl.reasoner.bool.BooleanMaxWalkSat  
 ***Description***:    Key for double property in [0,1] that is the probability of randomly perturbing an atom in a randomly chosen potential  
-
-***Key***:            booleanmcsat.numsamples  
-***Type***:           int  
-***Default Value***:  2500  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.bool.BooleanMCSat  
-***Description***:    Key for length of Markov chain  
 
 ***Key***:            booleanmcsat.numburnin  
 ***Type***:           int  
@@ -467,289 +89,436 @@
 ***Defining Class***: org.linqs.psl.reasoner.bool.BooleanMCSat  
 ***Description***:    Number of burn-in samples  
 
-***Key***:            ad3reasoner.algorithm  
-***Type***:           Algorithm  
-***Default Value***:  Algorithm.AD3  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.bool.AD3Reasoner  
-***Description***:    Key for Algorithm enum property which is inference algorithm to use.  
-
-***Key***:            conicreasoner.conicprogramsolver  
-***Type***:           ConicProgramSolverFactory  
-***Default Value***:  new HomogeneousIPMFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.conic.ConicReasoner  
-***Description***:    Key for org.linqs.psl.config.Factory or String property. Should be set to a org.linqs.psl.optimizer.conic.ConicProgramSolverFactory (or the binary name of one). The ConicReasoner will use this org.linqs.psl.optimizer.conic.ConicProgramSolverFactory to instantiate a org.linqs.psl.optimizer.conic.ConicProgramSolver, which will then be used for inference.  
-
-***Key***:            admmreasoner.maxiterations  
+***Key***:            booleanmcsat.numsamples  
 ***Type***:           int  
-***Default Value***:  25000  
+***Default Value***:  2500  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
-***Description***:    Key for int property for the maximum number of iterations of ADMM to perform in a round of inference  
+***Defining Class***: org.linqs.psl.reasoner.bool.BooleanMCSat  
+***Description***:    Key for length of Markov chain  
 
-***Key***:            admmreasoner.stepsize  
-***Type***:           double  
-***Default Value***:  1  
+***Key***:            categoricalevaluator.categoryindexes  
+***Type***:             
+***Default Value***:    
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
-***Description***:    Key for non-negative double property. Controls step size. Higher values result in larger steps.  
+***Defining Class***: org.linqs.psl.evaluation.statistics.CategoricalEvaluator  
+***Description***:    The index of the arguments in the predicate (delimited by colons).  
 
-***Key***:            admmreasoner.epsilonabs  
-***Type***:           double  
-***Default Value***:  1e-5  
+***Key***:            categoricalevaluator.defaultpredicate  
+***Type***:             
+***Default Value***:    
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
-***Description***:    Key for positive double property. Absolute error component of stopping criteria.  
+***Defining Class***: org.linqs.psl.evaluation.statistics.CategoricalEvaluator  
+***Description***:    The default predicate to use when none are supplied.  
 
-***Key***:            admmreasoner.epsilonrel  
+***Key***:            categoricalevaluator.representative  
+***Type***:             
+***Default Value***:    
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.evaluation.statistics.CategoricalEvaluator  
+***Description***:    The representative metric. Default to accuracy. Must match a string from the RepresentativeMetric enum.  
+
+***Key***:            continuousevaluator.representative  
+***Type***:             
+***Default Value***:    
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.evaluation.statistics.ContinuousEvaluator  
+***Description***:    The representative metric. Default to MSE. Must match a string from the RepresentativeMetric enum.  
+
+***Key***:            continuousrandomgridsearch.maxlocations  
+***Type***:           int  
+***Default Value***:  250  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.grid.ContinuousRandomGridSearch  
+***Description***:    The max number of locations to search.  
+
+***Key***:            discreteevaluator.representative  
+***Type***:             
+***Default Value***:    
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.evaluation.statistics.DiscreteEvaluator  
+***Description***:    The representative metric. Default to F1. Must match a string from the RepresentativeMetric enum.  
+
+***Key***:            discreteevaluator.threshold  
+***Type***:             
+***Default Value***:    
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.evaluation.statistics.DiscreteEvaluator  
+***Description***:    The truth threshold.  
+
+***Key***:            em.iterations  
+***Type***:           int  
+***Default Value***:  10  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.em.ExpectationMaximization  
+***Description***:    Key for positive int property for the number of iterations of expectation maximization to perform  
+
+***Key***:            em.tolerance  
 ***Type***:           double  
 ***Default Value***:  1e-3  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
-***Description***:    Key for positive double property. Relative error component of stopping criteria.  
+***Defining Class***: org.linqs.psl.application.learning.weight.em.ExpectationMaximization  
+***Description***:    Key for positive double property for the minimum absolute change in weights such that EM is considered converged  
 
-***Key***:            admmreasoner.stopcheck  
-***Type***:           int  
-***Default Value***:  1  
+***Key***:            executablereasoner.cleanupinput  
+***Type***:           boolean  
+***Default Value***:  true  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
-***Description***:    Key for positive integer. The number of ADMM iterations after which the termination criteria will be checked.  
+***Defining Class***: org.linqs.psl.reasoner.ExecutableReasoner  
+***Description***:    Key for boolean property for whether to delete the input file to external the reasoner on close.  
 
-***Key***:            admmreasoner.numthreads  
-***Type***:           int  
-***Default Value***:  Runtime.getRuntime().availableProcessors()  
+***Key***:            executablereasoner.cleanupoutput  
+***Type***:           boolean  
+***Default Value***:  true  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.reasoner.admm.ADMMReasoner  
-***Description***:    Key for positive integer. Number of threads to run the optimization in.  
+***Defining Class***: org.linqs.psl.reasoner.ExecutableReasoner  
+***Description***:    Key for boolean property for whether to delete the output file to external the reasoner on close.  
 
-***Key***:            executablereasoner.executable  
+***Key***:            executablereasoner.executablepath  
 ***Type***:             
 ***Default Value***:    
 ***Module***:         psl-core  
 ***Defining Class***: org.linqs.psl.reasoner.ExecutableReasoner  
-***Description***:    Key for String property which is path to reasoner executable. This is the rare PSL property that is mandatory to specify.  
+***Description***:    Key for int property for the path of the executable.  
 
-***Key***:            atomeventframework.activation  
+***Key***:            gridsearch.weights  
+***Type***:           String  
+***Default Value***:  0.001:0.01:0.1:1:10  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.grid.GridSearch  
+***Description***:    A comma-separated list of possible weights. These weights should be in some sorted order.  
+
+***Key***:            guidedrandomgridsearch.explorelocations  
+***Type***:           int  
+***Default Value***:  10  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.grid.GuidedRandomGridSearch  
+***Description***:    The number of initial seed locations to explore based off of whichever ones score the best.  
+
+***Key***:            guidedrandomgridsearch.seedlocations  
+***Type***:           int  
+***Default Value***:  25  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.grid.GuidedRandomGridSearch  
+***Description***:    The number of locations to initially search.  
+
+***Key***:            hardem.adagrad  
+***Type***:           boolean  
+***Default Value***:  false  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.em.HardEM  
+***Description***:    Key for Boolean property that indicates whether to use AdaGrad subgradient scaling, the adaptive subgradient algorithm of John Duchi, Elad Hazan, Yoram Singer (JMLR 2010). If TRUE, will override other step scheduling options (but not scaling).  
+
+***Key***:            hyperband.basebracketsize  
+***Type***:           int  
+***Default Value***:  10  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.Hyperband  
+***Description***:    The base number of weight configurations for each brackets.  
+
+***Key***:            hyperband.numbrackets  
+***Type***:           int  
+***Default Value***:  4  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.Hyperband  
+***Description***:    The number of brackets to consider. This is computed in vanilla Hyperband.  
+
+***Key***:            hyperband.survival  
+***Type***:           int  
+***Default Value***:  4  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.Hyperband  
+***Description***:    The proportion of configs that survive each round in a brancket.  
+
+***Key***:            inference.groundrulestore  
+***Type***:           String  
+***Default Value***:  org.linqs.psl.application.groundrulestore.MemoryGroundRuleStore  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.inference.InferenceApplication  
+***Description***:    The class to use for ground rule storage.  
+
+***Key***:            inference.reasoner  
+***Type***:           String  
+***Default Value***:  org.linqs.psl.reasoner.admm.ADMMReasoner  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.inference.InferenceApplication  
+***Description***:    The class to use for a reasoner.  
+
+***Key***:            inference.termgenerator  
+***Type***:           String  
+***Default Value***:  org.linqs.psl.reasoner.admm.term.ADMMTermGenerator  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.inference.InferenceApplication  
+***Description***:    The class to use for term generator. Should be compatible with REASONER_KEY and TERM_STORE_KEY.  
+
+***Key***:            inference.termstore  
+***Type***:           String  
+***Default Value***:  org.linqs.psl.reasoner.admm.term.ADMMTermStore  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.inference.InferenceApplication  
+***Description***:    The class to use for term storage. Should be compatible with REASONER_KEY.  
+
+***Key***:            initialweighthyperband.internalwla  
+***Type***:           String  
+***Default Value***:  MaxLikelihoodMPE.class.getName()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.InitialWeightHyperband  
+***Description***:    The internal weight learning application (WLA) to use. Should actually be a VotedPerceptron.  
+
+***Key***:            lazyatommanager.activation  
 ***Type***:           double  
 ***Default Value***:  0.01  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.model.atom.AtomEventFramework  
-***Description***:    ; Key for double property in (0,1]. Activation events will be generated for RandomVariableAtoms when they meet or exceed this threshold.  
+***Defining Class***: org.linqs.psl.database.atom.LazyAtomManager  
+***Description***:    The minimum value an atom must take for it to be activated. Must be a flot in (0,1].  
 
-***Key***:            blocksolver.maxcgiter  
+***Key***:            lazymaxlikelihoodmpe.maxgrowrounds  
 ***Type***:           int  
-***Default Value***:  1000000  
+***Default Value***:  100  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.BlockSolver  
-***Description***:    Key for integer property. The BlockSolver will throw an exception if the conjugate gradient solver completes this many iterations without solving the normal system.  
+***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.LazyMaxLikelihoodMPE  
+***Description***:    Key for int property for the maximum number of rounds of lazy growing.  
 
-***Key***:            blocksolver.cgreltol  
-***Type***:           double  
-***Default Value***:  10e-10  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.BlockSolver  
-***Description***:    Key for double property. The conjugate gradient solver will terminate as converged if the residual is less than this value times the initial residual.  
-
-***Key***:            blocksolver.cgabstol  
-***Type***:           double  
-***Default Value***:  10e-50  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.BlockSolver  
-***Description***:    Key for double property. The conjugate gradient solver will terminate as converged if the residual is less than this value.  
-
-***Key***:            blocksolver.cgdivtol  
-***Type***:           double  
-***Default Value***:  10e5  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.BlockSolver  
-***Description***:    Key for double property. The BlockSolver will throw an exception if the conjugate graident solver reaches an iterate whose residual is at least this value times the initial residual.  
-
-***Key***:            blocksolver.preconditionerterms  
+***Key***:            lazympeinference.maxrounds  
 ***Type***:           int  
-***Default Value***:  1  
+***Default Value***:  100  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.BlockSolver  
-***Description***:    Key for non-negative integer property. The BlockSolver preconditions the Schur's complement matrix by a truncated series summation. Higher values generally result in fewer conjugate gradient iterations, but each iteration is more time consuming.  
+***Defining Class***: org.linqs.psl.application.inference.LazyMPEInference  
+***Description***:    Key for int property for the maximum number of rounds of inference.  
 
-***Key***:            cgsolver.maxcgiter  
+***Key***:            maxpiecewisepseudolikelihood.numsamples  
 ***Type***:           int  
-***Default Value***:  1000000  
+***Default Value***:  100  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.ConjugateGradient  
-***Description***:    Key for integer property. The ConjugateGradient solver will throw an exception if the conjugate gradient solver completes this many iterations without solving the normal system.  
+***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPiecewisePseudoLikelihood  
+***Description***:    Key for positive integer property. MaxPiecewisePseudoLikelihood will sample this many values to approximate the expectations.  
 
-***Key***:            cgsolver.cgreltol  
+***Key***:            maxspeudolikelihood.bool  
+***Type***:           boolean  
+***Default Value***:  false  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
+***Description***:    Boolean property. If true, MaxPseudoLikelihood will treat RandomVariableAtoms as boolean valued. Note that this restricts the types of contraints supported.  
+
+***Key***:            maxspeudolikelihood.minwidth  
 ***Type***:           double  
-***Default Value***:  10e-10  
+***Default Value***:  1e-2  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.ConjugateGradient  
-***Description***:    Key for double property. The ConjugateGradient solver will terminate as converged if the residual is less than this value times the initial residual.  
+***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
+***Description***:    Key for positive double property. Used as minimum width for bounds of integration.  
 
-***Key***:            cgsolver.cgabstol  
+***Key***:            maxspeudolikelihood.numsamples  
+***Type***:           int  
+***Default Value***:  10  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.maxlikelihood.MaxPseudoLikelihood  
+***Description***:    Key for positive integer property. MaxPseudoLikelihood will sample this many values to approximate the integrals in the marginal computation.  
+
+***Key***:            memorytermstore.initialsize  
+***Type***:           int  
+***Default Value***:  5000  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.reasoner.term.MemoryTermStore  
+***Description***:    Initial size for the memory store.  
+
+***Key***:            optimalcover.blockadvantage  
 ***Type***:           double  
-***Default Value***:  10e-50  
+***Default Value***:  100.0  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.ConjugateGradient  
-***Description***:    Key for double property. The ConjugateGradient solver will terminate as converged if the residual is less than this value.  
+***Defining Class***: org.linqs.psl.database.rdbms.OptimalCover  
+***Description***:    The cost for a blocking predicate is divided by this.  
 
-***Key***:            cgsolver.cgdivtol  
+***Key***:            optimalcover.joinadvantage  
 ***Type***:           double  
-***Default Value***:  10e5  
+***Default Value***:  2.0  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.ConjugateGradient  
-***Description***:    Key for double property. The ConjugateGradient solver will throw an exception if the conjugate graident solver reaches an iterate whose residual is at least this value times the initial residual.  
+***Defining Class***: org.linqs.psl.database.rdbms.OptimalCover  
+***Description***:    The cost for a JOIN.  
 
-***Key***:            cgsolver.preconditioner  
-***Type***:           PreconditionerFactory  
-***Default Value***:  new IdentityPreconditionerFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.solver.ConjugateGradient  
-***Description***:    Key for Factory or String property. Should be set to a PreconditionerFactory or the fully qualified name of one. Will be used to instantiate a DoublePreconditioner.  
-
-***Key***:            ppipm.threadpoolsize  
+***Key***:            pairedduallearner.admmsteps  
 ***Type***:           int  
 ***Default Value***:  1  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.ParallelPartitionedIPM  
+***Defining Class***: org.linqs.psl.application.learning.weight.em.PairedDualLearner  
+***Description***:    Key for Integer property that indicates how many steps of ADMM to run for each inner objective before each gradient iteration (parameter N in the ICML paper)  
+
+***Key***:            pairedduallearner.warmuprounds  
+***Type***:           int  
+***Default Value***:  0  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.em.PairedDualLearner  
+***Description***:    Key for Integer property that indicates how many rounds of paired-dual learning to run before beginning to update the weights (parameter K in the ICML paper)  
+
+***Key***:            parallel.numthreads  
+***Type***:           int  
+***Default Value***:  Runtime.getRuntime().availableProcessors()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.util.Parallel  
 ***Description***:      
 
-***Key***:            hipm.dualize  
+***Key***:            persistedatommanager.throwaccessexception  
 ***Type***:           boolean  
 ***Default Value***:  true  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for boolean property. If true, the IPM will dualize the conic program before solving it. The IPM will substitute the results back into the original problem, so this should only affect the computational cost of #solve(ConicProgram), not the quality of the solution. @see Dualizer  
+***Defining Class***: org.linqs.psl.database.atom.PersistedAtomManager  
+***Description***:    Whether or not to throw an exception on illegal access. Note that in most cases, this indicates incorrectly formed data. This should only be set to true when the user understands why these exceptions are thrown in the first place and the grounding implications of not having the atom initially in the database.  
 
-***Key***:            hipm.infeasibilitythreshold  
-***Type***:           double  
-***Default Value***:  10e-8  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for double property. The IPM will consider the problem primal, dual, or gap feasible if the primal, dual, or gap infeasibility is less than its value, respectively.  
-
-***Key***:            hipm.gapthreshold  
-***Type***:           double  
-***Default Value***:  10e-6  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for double property. The IPM will iterate until the duality gap is less than its value.  
-
-***Key***:            hipm.tauthreshold  
-***Type***:           double  
-***Default Value***:  10e-8  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for double property. The IPM will multiply its value by another value and consider tau small if tau is less than that product.  
-
-***Key***:            hipm.muthreshold  
-***Type***:           double  
-***Default Value***:  10e-8  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for double property. The IPM will consider mu small if mu is less than its value times the initial mu.  
-
-***Key***:            hipm.beta  
-***Type***:           double  
-***Default Value***:  10e-8  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for double property in (0,1). The IPM will stay in a neighborhood of the central path, the size of which is defined by its value. Larger values correspond to smaller neighborhoods.  
-
-***Key***:            hipm.delta  
-***Type***:           double  
-***Default Value***:  0.5  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for double property in [0,1]. The IPM will use its value to determine how aggressively to minimize the objective (versus to follow the central path). Lower values correspond to more aggressive strategies.  
-
-***Key***:            hipm.normalsolver  
-***Type***:           NormalSystemSolverFactory  
-***Default Value***:  new CholeskyFactory()  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.HomogeneousIPM  
-***Description***:    Key for Factory or String property. Should be set to a NormalSystemSolverFactory or the fully qualified name of one. Will be used to instantiate a NormalSystemSolver.  
-
-***Key***:            ipm.initfeasible  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.IPM  
-***Description***:    Key for boolean property. If true, the IPM will initialize the conic program to a feasible point before solving it. @see FeasiblePointInitializer  
-
-***Key***:            ipm.dualize  
-***Type***:           boolean  
-***Default Value***:  true  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.IPM  
-***Description***:    Key for boolean property. If true, the IPM will dualize the conic program before solving it. The IPM will substitute the results back into the original problem, so this should only affect the computational cost of #solve(ConicProgram), not the quality of the solution. @see Dualizer  
-
-***Key***:            ipm.dualitygapthreshold  
-***Type***:           double  
-***Default Value***:  0.0001  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.IPM  
-***Description***:    Key for double property. The IPM will iterate until the duality gap is less than its value.  
-
-***Key***:            ipm.infeasibilitythreshold  
-***Type***:           double  
-***Default Value***:  10e-8  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.IPM  
-***Description***:    Key for double property. The IPM will iterate until the primal and dual infeasibilites are each less than its value. @see ConicProgram#getPrimalInfeasibility() @see ConicProgram#getDualInfeasibility()  
-
-***Key***:            cgipm.maxcgiter  
+***Key***:            random.seed  
 ***Type***:           int  
-***Default Value***:  1000000  
+***Default Value***:  4  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.cg.ConjugateGradientIPM  
-***Description***:    Key for integer property. The ConjugateGradientIPM will throw an exception if the conjugate gradient solver completes this many iterations without solving the normal system.  
+***Defining Class***: org.linqs.psl.util.RandUtils  
+***Description***:      
 
-***Key***:            cgipm.cgreltol  
-***Type***:           double  
-***Default Value***:  1e-10  
+***Key***:            randomgridsearch.maxlocations  
+***Type***:           int  
+***Default Value***:  150  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.cg.ConjugateGradientIPM  
-***Description***:    Key for double property. The conjugate gradient solver will terminate as converged if the residual is less than this value times the initial residual.  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.grid.RandomGridSearch  
+***Description***:    The max number of locations to search.  
 
-***Key***:            cgipm.cgabstol  
-***Type***:           double  
-***Default Value***:  1e-50  
+***Key***:            rankingevaluator.representative  
+***Type***:             
+***Default Value***:    
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.cg.ConjugateGradientIPM  
-***Description***:    Key for double property. The conjugate gradient solver will terminate as converged if the residual is less than this value.  
+***Defining Class***: org.linqs.psl.evaluation.statistics.RankingEvaluator  
+***Description***:    The representative metric. Default to F1. Must match a string from the RepresentativeMetric enum.  
 
-***Key***:            cgipm.cgdivtol  
-***Type***:           double  
-***Default Value***:  1e5  
+***Key***:            rankingevaluator.threshold  
+***Type***:             
+***Default Value***:    
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.optimizer.conic.ipm.cg.ConjugateGradientIPM  
-***Description***:    Key for double property. The ConjugateGradientIPM will throw an exception if the conjugate graident solver reaches an iterate whose residual is at least this value times the initial residual.  
+***Defining Class***: org.linqs.psl.evaluation.statistics.RankingEvaluator  
+***Description***:    The truth threshold.  
 
-***Key***:            rdbmsdatastore.valuecolumn  
+***Key***:            ranksearch.scalingfactors  
 ***Type***:           String  
-***Default Value***:  truth  
+***Default Value***:  1:2:10:100  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for String property for the name of the value column in the database.  
+***Defining Class***: org.linqs.psl.application.learning.weight.search.grid.RankSearch  
+***Description***:    A comma-separated list of scaling factors.  
 
-***Key***:            rdbmsdatastore.confidencecolumn  
-***Type***:           String  
-***Default Value***:  confidence  
+***Key***:            rdbmsdatabase.optimalcover  
+***Type***:           boolean  
+***Default Value***:  false  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for String property for the name of the confidence column in the database.  
+***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDatabase  
+***Description***:    Use optimal cover grounding.  
 
-***Key***:            rdbmsdatastore.partitioncolumn  
-***Type***:           String  
-***Default Value***:  partition  
+***Key***:            votedperceptron.averagesteps  
+***Type***:           boolean  
+***Default Value***:  false  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for String property for the name of the partition column in the database.  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    Key for Boolean property that indicates whether to average all visited weights together for final output.  
 
-***Key***:            rdbmsdatastore.usestringids  
+***Key***:            votedperceptron.clipnegativeweights  
 ***Type***:           boolean  
 ***Default Value***:  true  
 ***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for boolean property of whether to use RDBMSUniqueStringID as a UniqueID.  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    If true, then weight will not be allowed to go negative (clipped at zero).  
+
+***Key***:            votedperceptron.cutobjective  
+***Type***:           boolean  
+***Default Value***:  false  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    If true, then cut the step size in half whenever the objective increases.  
+
+***Key***:            votedperceptron.inertia  
+***Type***:           double  
+***Default Value***:  0.00  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    The inertia that is used for adaptive step sizes. Should be in [0, 1).  
+
+***Key***:            votedperceptron.l1regularization  
+***Type***:           double  
+***Default Value***:  0.0  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    Key for positive double property scaling the L1 regularization \gamma * |w|  
+
+***Key***:            votedperceptron.l2regularization  
+***Type***:           double  
+***Default Value***:  0.0  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    Key for positive double property scaling the L2 regularization (\lambda / 2) * ||w||^2  
+
+***Key***:            votedperceptron.numsteps  
+***Type***:           int  
+***Default Value***:  25  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    Key for positive integer property. VotedPerceptron will take this many steps to learn weights.  
+
+***Key***:            votedperceptron.scalegradient  
+***Type***:           boolean  
+***Default Value***:  true  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    Key for Boolean property that indicates whether to scale gradient by number of groundings  
+
+***Key***:            votedperceptron.scalestepsize  
+***Type***:           boolean  
+***Default Value***:  true  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    If true, then scale the step size down by the iteration.  
+
+***Key***:            votedperceptron.stepsize  
+***Type***:           double  
+***Default Value***:  0.2  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    Key for positive double property which will be multiplied with the objective gradient to compute a step.  
+
+***Key***:            votedperceptron.zeroinitialweights  
+***Type***:           boolean  
+***Default Value***:  false  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.VotedPerceptron  
+***Description***:    If true, then start all weights at zero for learning.  
+
+***Key***:            weightlearning.evaluator  
+***Type***:           String  
+***Default Value***:  ContinuousEvaluator.class.getName()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
+***Description***:    An evalautor capable of producing a score for the current weight configuration. Child methods may use this at their own discrection. This is only used for logging/information, and not for gradients.  
+
+***Key***:            weightlearning.groundrulestore  
+***Type***:           String  
+***Default Value***:  MemoryGroundRuleStore.class.getName()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
+***Description***:    The class to use for ground rule storage.  
+
+***Key***:            weightlearning.randomweights  
+***Type***:           boolean  
+***Default Value***:  false  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
+***Description***:    Randomize weights before running. The randomization will happen during ground model initialization.  
+
+***Key***:            weightlearning.reasoner  
+***Type***:           String  
+***Default Value***:  ADMMReasoner.class.getName()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
+***Description***:    The class to use for inference.  
+
+***Key***:            weightlearning.termgenerator  
+***Type***:           String  
+***Default Value***:  ADMMTermGenerator.class.getName()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
+***Description***:    The class to use for term generator. Should be compatible with REASONER_KEY and TERM_STORE_KEY.  
+
+***Key***:            weightlearning.termstore  
+***Type***:           String  
+***Default Value***:  ADMMTermStore.class.getName()  
+***Module***:         psl-core  
+***Defining Class***: org.linqs.psl.application.learning.weight.WeightLearningApplication  
+***Description***:    The class to use for term storage. Should be compatible with REASONER_KEY.

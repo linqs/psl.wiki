@@ -41,13 +41,11 @@ Now that we have the example running, lets take a look inside the only source fi
 
 ## Configuration
 
-In the constructor, you can see the ConfigBundle getting created:
-```groovy
-config = ConfigManager.getManager().getBundle("simpleacquaintances");
-```
-
-Note that the string passed into `getBundle()` is the prefix for this set of configuration.
-This means that all the configuration keys specific to this program should be prefixed with `simpleacquaintances`.
+All configuration in PSL is handled through the Config object.
+By default, PSL will look for two configuration files: `psl.properties` and `log4j.properties`.
+You can find these files in the `src/main/resources` directory.
+The Config class will automatically load these files (if they exist) and all the options in them.
+Configuration options can still be set using the `addProperty()` and `setProperty()` methods of the Config class.
 
 ## Defining Predicates
 The `definePredicates()` method defines the three predicates for our example:
@@ -149,13 +147,13 @@ In our example, we want to include our observations when we run inference.
 
 Now we are ready to run inference:
 ```groovy
-MPEInference mpe = new MPEInference(model, inferDB, config);
-mpe.mpeInference();
-mpe.close();
+InferenceApplication inference = new MPEInference(model, inferDB);
+inference.inference();
+inference.close();
 inferDB.close();
 ```
 
-To the `MPEInference` constructor, we supply our model, the database to infer over, and our ConfigBundle.
+To the `MPEInference` constructor, we supply our model and the database to infer over.
 To see the results, then we will need to look inside of the target partition.
 
 ## Output
@@ -164,7 +162,7 @@ There are two key lines in this method:
 ```groovy
 Database resultsDB = ds.getDatabase(targetsPartition);
 ...
-for (GroundAtom atom : Queries.getAllAtoms(resultsDB, Knows)) {
+for (GroundAtom atom : resultsDB.getAllGrondAtoms(Knows)) {
 ```
 
 The first line gets a fresh database that we can get the atoms from.
@@ -174,5 +172,5 @@ The second line uses the `Queries` class to iterate over all the `Knows` atoms f
 
 ## Evaluation
 Lastly, the `evalResults()` method handles seeing how well our model did.
-The `DiscretePredictionComparator` and `ContinuousPredictionComparator` classes provide basic tools to compare two partitions.
+The `DiscreteEvaluator` class provides basic tools to compare two partitions.
 In this example, we are comparing our target partition to our truth partition.

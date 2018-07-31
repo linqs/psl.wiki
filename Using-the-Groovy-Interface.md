@@ -12,6 +12,4 @@ You can [[run a PSL Groovy program | Running a Program]] in the same way that yo
 ### Groovy Specifics
 Here are some more detailed topics that you may need:
 - [[Rule Specification | Rule Specification in Groovy]]
-- [[Database Creation | Database Creation]]
-- [[Weight Learning | Weight Learning]]
 - [[Logging | Logging]]

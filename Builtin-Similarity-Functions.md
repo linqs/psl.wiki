@@ -1,6 +1,6 @@
 PSL comes with several builtin similarity functions. If you have a need not captured by these functions, then you can also create [[customized similarity functions|External Functions]].
 
-These similarity functions are shipped with the [PSL Utils](https://github.com/linqs/psl-utils) package.
+These similarity functions are shipped with the [PSL Utils](https://github.com/linqs/psl-utils) repository.
 
 ## Text Similarity
 

@@ -13,7 +13,7 @@ public class MyStringSimilarity implements ExternalFunction {
    }
 
    @Override
-   public double getValue(ReadOnlyDatabase db, Constant... args) {
+   public double getValue(ReadableDatabase db, Constant... args) {
       return args[0].toString().equals(args[1].toString()) ? 1.0 : 0.0;
    }
 }
