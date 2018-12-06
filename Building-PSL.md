@@ -6,6 +6,11 @@ To get the code, simply clone the repository:
 git clone https://github.com/linqs/psl.git
 ```
 
+If you plan on committing code or need the absolute latest, you may want to use the development repository:
+```sh
+git clone https://github.com/eriq-augustine/psl.git
+```
+
 If you are already comfortable using [Git](http://git-scm.com/), then you can just skip ahead to the section on compiling PSL.
 
 ### Getting started with Git
