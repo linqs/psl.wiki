@@ -10,9 +10,9 @@ This is especially relevant for Mac users where the version of Java is less freq
 
 #### Don't Build With Newer Versions of Java (9/10/11)
 
-Running on newer version of Java (9/10/11) can cause issues with the build system that may be hard to diagnose.
+Building on newer versions of Java (9/10/11) can cause issues with the build system that may look strange and be hard to diagnose.
 This means that building from source or the Java/Groovy interface should only be used with Java 7/8.
-However, running the CLI should be possible on later versions of Java.
+However, running the CLI should be possible on newer versions of Java.
 
 ### Maven 3.x
 PSL uses [Maven](http://maven.apache.org) to manage builds and dependencies.
